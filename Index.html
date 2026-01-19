@@ -1,0 +1,2195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find n Refind | Clothing Sourcing Service</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e74c3c;
+            --accent: #f39c12;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --whatsapp: #25D366;
+            --phone: #34B7F1;
+            --email: #EA4335;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--accent);
+            font-size: 1.8rem;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            font-size: 1rem;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.8)), url('https://images.unsplash.com/photo-1445205170230-053b83016050?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Quick Contact Buttons */
+        .quick-contact {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: white;
+        }
+
+        .whatsapp-btn {
+            background-color: var(--whatsapp);
+        }
+
+        .call-btn {
+            background-color: var(--phone);
+        }
+
+        .email-btn {
+            background-color: var(--email);
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Business Hours Banner */
+        .business-hours-banner {
+            background-color: var(--accent);
+            color: white;
+            padding: 0.8rem 0;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .business-hours-banner i {
+            margin-right: 8px;
+        }
+
+        /* Main Content */
+        main {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent);
+        }
+
+        /* How It Works */
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 5rem;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 250px;
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .step:hover {
+            transform: translateY(-10px);
+        }
+
+        .step-number {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .step h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* Pricing Section */
+        .pricing-plans {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 5rem;
+        }
+
+        .plan {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 350px;
+            transition: transform 0.3s;
+        }
+
+        .plan:hover {
+            transform: translateY(-10px);
+        }
+
+        .plan-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .plan-popular {
+            background-color: var(--secondary);
+        }
+
+        .plan-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .plan-price {
+            font-size: 2.5rem;
+            font-weight: 800;
+        }
+
+        .plan-period {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        .plan-features {
+            padding: 2rem;
+        }
+
+        .plan-features ul {
+            list-style: none;
+        }
+
+        .plan-features li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+
+        .plan-features li i {
+            color: var(--success);
+            margin-right: 10px;
+        }
+
+        .plan-button {
+            display: block;
+            text-align: center;
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem;
+            text-decoration: none;
+            font-weight: 700;
+            transition: background-color 0.3s;
+            border: none;
+            width: 100%;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .plan-button:hover {
+            background-color: #1a252f;
+        }
+
+        .plan-popular .plan-button {
+            background-color: var(--secondary);
+        }
+
+        .plan-popular .plan-button:hover {
+            background-color: #c0392b;
+        }
+
+        /* Payment Information Section */
+        .payment-info {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 3rem auto;
+            max-width: 800px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--success);
+        }
+
+        .payment-info h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .payment-details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .payment-detail {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+
+        .payment-detail h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .payment-detail p {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .bank-transfer-note {
+            background-color: #fff8e1;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+            border-left: 3px solid var(--accent);
+        }
+
+        /* Request Form */
+        .request-form-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 3rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .file-upload {
+            border: 2px dashed #ddd;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: border 0.3s;
+        }
+
+        .file-upload:hover {
+            border-color: var(--accent);
+        }
+
+        .file-upload i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .form-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .total-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .submit-btn {
+            background-color: var(--secondary);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            border: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+        }
+
+        /* Terms & Conditions */
+        .terms-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 3rem;
+            margin: 3rem auto;
+            max-width: 800px;
+        }
+
+        .terms-content {
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 1rem;
+            border: 1px solid #eee;
+            border-radius: 5px;
+            margin: 1.5rem 0;
+            line-height: 1.8;
+        }
+
+        .terms-content h3 {
+            color: var(--primary);
+            margin: 1.5rem 0 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .terms-content h3:first-child {
+            margin-top: 0;
+        }
+
+        .terms-content p {
+            margin-bottom: 1rem;
+            color: #555;
+        }
+
+        .terms-content ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .terms-content li {
+            margin-bottom: 0.5rem;
+            color: #555;
+        }
+
+        .terms-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 1.5rem 0;
+        }
+
+        .terms-checkbox input {
+            width: auto;
+            margin-top: 5px;
+        }
+
+        .terms-checkbox label {
+            font-size: 0.95rem;
+            color: #666;
+            font-weight: normal;
+        }
+
+        .terms-checkbox a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        .terms-checkbox a:hover {
+            text-decoration: underline;
+        }
+
+        /* Payment Gateway Simulation */
+        .payment-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .payment-content {
+            background-color: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            overflow: hidden;
+            animation: modalFade 0.3s;
+        }
+
+        @keyframes modalFade {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .payment-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .payment-header h3 {
+            font-size: 1.5rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .payment-body {
+            padding: 2rem;
+        }
+
+        .payment-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-option:hover {
+            border-color: var(--accent);
+            background-color: #f9f9f9;
+        }
+
+        .payment-option.selected {
+            border-color: var(--success);
+            background-color: rgba(39, 174, 96, 0.1);
+        }
+
+        .payment-option i {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            color: var(--primary);
+        }
+
+        .payment-details {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #eee;
+        }
+
+        .payment-summary {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .payment-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+
+        .simulate-btn {
+            background-color: var(--success);
+            color: white;
+            padding: 1rem;
+            width: 100%;
+            border: none;
+            border-radius: 5px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 1rem;
+        }
+
+        .simulate-btn:hover {
+            background-color: #219653;
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            margin: 5rem 0;
+        }
+
+        .reviews-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .review-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .reviewer-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .reviewer-details h4 {
+            color: var(--primary);
+            margin-bottom: 0.2rem;
+        }
+
+        .reviewer-details p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .review-stars {
+            color: var(--accent);
+            font-size: 1rem;
+        }
+
+        .review-content {
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            color: #555;
+        }
+
+        .review-date {
+            font-size: 0.85rem;
+            color: #888;
+            text-align: right;
+        }
+
+        .add-review-btn {
+            display: block;
+            margin: 2rem auto 0;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .add-review-btn:hover {
+            background-color: #1a252f;
+            transform: translateY(-3px);
+        }
+
+        /* Review Modal */
+        .review-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .review-modal-content {
+            background-color: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            padding: 2rem;
+            animation: modalFade 0.3s;
+        }
+
+        .review-modal h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .star-rating {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 1.5rem 0;
+            font-size: 2rem;
+            color: #ddd;
+            cursor: pointer;
+        }
+
+        .star-rating .star {
+            transition: color 0.2s;
+        }
+
+        .star-rating .star:hover,
+        .star-rating .star.active {
+            color: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: var(--accent);
+        }
+
+        .contact-info li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .business-hours-footer {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 5px;
+            margin-top: 1rem;
+        }
+
+        .business-hours-footer h4 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .business-hours-footer ul {
+            list-style: none;
+        }
+
+        .business-hours-footer li {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.3rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .business-hours-footer li:last-child {
+            border-bottom: none;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        /* Floating WhatsApp Button */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        .whatsapp-float {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background-color: var(--whatsapp);
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .whatsapp-float i {
+            font-size: 2rem;
+        }
+
+        .whatsapp-tooltip {
+            position: absolute;
+            right: 70px;
+            background-color: var(--primary);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .whatsapp-float:hover .whatsapp-tooltip {
+            opacity: 1;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .steps {
+                justify-content: center;
+            }
+            
+            .step {
+                min-width: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .form-footer {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+            
+            .request-form-container,
+            .terms-container {
+                padding: 2rem 1.5rem;
+            }
+            
+            .floating-whatsapp {
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .whatsapp-float i {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav {
+                display: none;
+                width: 100%;
+                margin-top: 1rem;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .hero {
+                padding: 3rem 0;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .plan {
+                max-width: 100%;
+            }
+            
+            .quick-contact {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .contact-btn {
+                width: 100%;
+                max-width: 250px;
+                justify-content: center;
+            }
+            
+            .business-hours-banner {
+                font-size: 0.9rem;
+                padding: 0.6rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-search"></i>
+                <h1>Find <span>n</span> Refind</h1>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#request">Request a Find</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Business Hours Banner -->
+    <div class="business-hours-banner">
+        <i class="far fa-clock"></i>
+        Business Hours: Mon-Fri 8:00-18:00 | Sat 9:00-14:00 | Sun & Public Holidays: Closed
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Your Personal Clothing Detective</h2>
+            <p>Can't find that specific clothing item in South Africa? We hunt it down for you. Send us the brand and item details, and we'll find where it's in stock, the price, and how to get it – locally or internationally.</p>
+            <a href="#request" class="cta-button">Start Your Search Now</a>
+            
+            <div class="quick-contact">
+                <a href="https://wa.me/2774134131?text=Hi%20Find%20n%20Refind!%20I%20need%20help%20finding%20a%20clothing%20item." class="contact-btn whatsapp-btn" target="_blank">
+                    <i class="fab fa-whatsapp"></i> WhatsApp: 077 413 4131
+                </a>
+                <a href="tel:0774134131" class="contact-btn call-btn">
+                    <i class="fas fa-phone"></i> Call: 077 413 4131
+                </a>
+                <a href="mailto:hr4u@fastservice.com" class="contact-btn email-btn">
+                    <i class="fas fa-envelope"></i> Email: hr4u@fastservice.com
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- How It Works -->
+        <section id="how-it-works">
+            <div class="section-title">
+                <h2>How It Works</h2>
+                <p>Three simple steps to get your desired clothing item</p>
+            </div>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Submit Your Request</h3>
+                    <p>Send us details of the clothing item you're looking for - brand, style, size, color, and any photos you have.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>We Research & Find</h3>
+                    <p>Our experts search through local and international retailers, pre-owned markets, and niche suppliers.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Receive Your Report</h3>
+                    <p>Get a detailed report with available options, prices, shipping costs, import duties, and direct links to purchase.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing -->
+        <section id="pricing">
+            <div class="section-title">
+                <h2>Pricing Plans</h2>
+                <p>Choose the plan that works best for your needs</p>
+            </div>
+            
+            <div class="pricing-plans">
+                <div class="plan">
+                    <div class="plan-header">
+                        <div class="plan-name">Basic Search</div>
+                        <div class="plan-price">R200</div>
+                        <div class="plan-period">per request</div>
+                    </div>
+                    <div class="plan-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Up to 3 retailer options</li>
+                            <li><i class="fas fa-check"></i> Price comparison</li>
+                            <li><i class="fas fa-check"></i> 48-hour turnaround</li>
+                            <li><i class="fas fa-check"></i> Local & international search</li>
+                            <li><i class="fas fa-times"></i> Import duty calculation</li>
+                            <li><i class="fas fa-times"></i> Urgent service (24hrs)</li>
+                        </ul>
+                    </div>
+                    <button class="plan-button" data-plan="basic">Select Plan</button>
+                </div>
+                
+                <div class="plan plan-popular">
+                    <div class="plan-header plan-popular">
+                        <div class="plan-name">Premium Search</div>
+                        <div class="plan-price">R500</div>
+                        <div class="plan-period">per request</div>
+                    </div>
+                    <div class="plan-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> 5+ retailer options</li>
+                            <li><i class="fas fa-check"></i> Detailed price comparison</li>
+                            <li><i class="fas fa-check"></i> 24-hour turnaround</li>
+                            <li><i class="fas fa-check"></i> Local & international search</li>
+                            <li><i class="fas fa-check"></i> Import duty calculation</li>
+                            <li><i class="fas fa-check"></i> Priority customer support</li>
+                        </ul>
+                    </div>
+                    <button class="plan-button" data-plan="premium">Select Plan</button>
+                </div>
+                
+                <div class="plan">
+                    <div class="plan-header">
+                        <div class="plan-name">Subscription</div>
+                        <div class="plan-price">R450</div>
+                        <div class="plan-period">per month</div>
+                    </div>
+                    <div class="plan-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> 5 searches per month</li>
+                            <li><i class="fas fa-check"></i> Priority service</li>
+                            <li><i class="fas fa-check"></i> Monthly style recommendations</li>
+                            <li><i class="fas fa-check"></i> Import duty calculation</li>
+                            <li><i class="fas fa-check"></i> 20% discount on additional searches</li>
+                            <li><i class="fas fa-check"></i> Dedicated support agent</li>
+                        </ul>
+                    </div>
+                    <button class="plan-button" data-plan="subscription">Select Plan</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Payment Information -->
+        <section class="payment-info">
+            <h3><i class="fas fa-university"></i> Bank Payment Details</h3>
+            <p>For direct bank transfers, please use the following details and use your name as reference:</p>
+            
+            <div class="payment-details-grid">
+                <div class="payment-detail">
+                    <h4><i class="fas fa-landmark"></i> Bank Name</h4>
+                    <p>Capitec Bank</p>
+                </div>
+                
+                <div class="payment-detail">
+                    <h4><i class="fas fa-user"></i> Account Holder</h4>
+                    <p>Ayabonga Mzukwa</p>
+                </div>
+                
+                <div class="payment-detail">
+                    <h4><i class="fas fa-hashtag"></i> Account Number</h4>
+                    <p>1582721775</p>
+                </div>
+                
+                <div class="payment-detail">
+                    <h4><i class="fas fa-credit-card"></i> Account Type</h4>
+                    <p>Current/Cheque Account</p>
+                </div>
+            </div>
+            
+            <div class="bank-transfer-note">
+                <strong>Important:</strong> After making payment, please WhatsApp or email us your proof of payment with your request details. Your search will begin once payment is confirmed.
+            </div>
+        </section>
+
+        <!-- Request Form with Terms & Conditions -->
+        <section id="request">
+            <div class="section-title">
+                <h2>Request a Find</h2>
+                <p>Tell us what you're looking for and we'll find it for you</p>
+            </div>
+            
+            <div class="request-form-container">
+                <form id="requestForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required placeholder="Enter your email address">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" value="077">
+                        </div>
+                        <div class="form-group">
+                            <label for="location">Location *</label>
+                            <select id="location" name="location" required>
+                                <option value="">Select your location</option>
+                                <option value="capetown">Cape Town</option>
+                                <option value="johannesburg">Johannesburg</option>
+                                <option value="pretoria">Pretoria</option>
+                                <option value="durban">Durban</option>
+                                <option value="other">Other South African City</option>
+                                <option value="international">International</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="plan">Service Plan *</label>
+                        <select id="plan" name="plan" required>
+                            <option value="">Select a service plan</option>
+                            <option value="basic" data-price="200">Basic Search (R200)</option>
+                            <option value="premium" data-price="500">Premium Search (R500)</option>
+                            <option value="subscription" data-price="450">Monthly Subscription (R450)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="brand">Clothing Brand *</label>
+                            <input type="text" id="brand" name="brand" required placeholder="e.g., Levi's, Zara, Nike">
+                        </div>
+                        <div class="form-group">
+                            <label for="type">Item Type *</label>
+                            <select id="type" name="type" required>
+                                <option value="">Select item type</option>
+                                <option value="tops">Tops/Shirts</option>
+                                <option value="pants">Pants/Jeans</option>
+                                <option value="dresses">Dresses/Skirts</option>
+                                <option value="outerwear">Jackets/Outerwear</option>
+                                <option value="shoes">Shoes</option>
+                                <option value="accessories">Accessories</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="size">Size</label>
+                            <input type="text" id="size" name="size" placeholder="e.g., M, 10, 42">
+                        </div>
+                        <div class="form-group">
+                            <label for="color">Color</label>
+                            <input type="text" id="color" name="color" placeholder="e.g., Navy Blue, Black, White">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="description">Item Description *</label>
+                        <textarea id="description" name="description" required placeholder="Please describe the item you're looking for in as much detail as possible. Include specific details like style name, product code, or any other identifying information."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Reference Image (Optional)</label>
+                        <div class="file-upload" id="fileUploadArea">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Click to upload an image of the item</p>
+                            <p class="small-text">Supports JPG, PNG up to 5MB</p>
+                            <input type="file" id="imageUpload" class="file-input" accept="image/*">
+                        </div>
+                        <div id="fileName"></div>
+                    </div>
+                    
+                    <!-- Terms and Conditions Section -->
+                    <div class="terms-container" id="termsContainer">
+                        <h3>Terms and Conditions</h3>
+                        <div class="terms-content" id="termsContent">
+                            <h3>1. Service Agreement</h3>
+                            <p>By using Find n Refind services, you agree to these Terms and Conditions. Our service involves sourcing information about clothing items based on your specifications.</p>
+                            
+                            <h3>2. Service Description</h3>
+                            <p>Find n Refind provides a clothing sourcing service where we:</p>
+                            <ul>
+                                <li>Research available options for requested clothing items</li>
+                                <li>Provide pricing information from various retailers</li>
+                                <li>Identify local and international availability</li>
+                                <li>Calculate estimated shipping costs and import duties (where applicable)</li>
+                                <li>Provide direct links to purchase options</li>
+                            </ul>
+                            <p><strong>Note:</strong> We do not purchase items on your behalf unless specifically arranged as a separate service.</p>
+                            
+                            <h3>3. Fees and Payment</h3>
+                            <p>Our service fees are as follows:</p>
+                            <ul>
+                                <li>Basic Search: R200 (non-refundable)</li>
+                                <li>Premium Search: R500 (non-refundable)</li>
+                                <li>Monthly Subscription: R450 (recurring monthly)</li>
+                            </ul>
+                            <p>All prices include 15% VAT. Payment must be made in full before we commence any search work. We accept bank transfers to Capitec account 1582721775 (Ayabonga Mzukwa) and secure online payments.</p>
+                            
+                            <h3>4. Turnaround Times</h3>
+                            <ul>
+                                <li>Basic Search: 48 hours (excluding weekends and public holidays)</li>
+                                <li>Premium Search: 24 hours (excluding weekends and public holidays)</li>
+                                <li>Business hours: Monday-Friday 8:00-18:00, Saturday 9:00-14:00</li>
+                                <li>No service on Sundays and South African public holidays</li>
+                            </ul>
+                            
+                            <h3>5. Client Responsibilities</h3>
+                            <p>You agree to:</p>
+                            <ul>
+                                <li>Provide accurate and complete information about the item you're seeking</li>
+                                <li>Make payment in full before we begin searching</li>
+                                <li>Provide proof of payment if using bank transfer</li>
+                                <li>Respond to our queries within a reasonable timeframe</li>
+                            </ul>
+                            
+                            <h3>6. Limitations of Service</h3>
+                            <p>While we make every effort to find your requested items, we cannot guarantee:</p>
+                            <ul>
+                                <li>That an item will be available for purchase</li>
+                                <li>Specific stock levels at retailers</li>
+                                <li>Exact shipping times from third-party retailers</li>
+                                <li>Price accuracy (prices may change after our report is delivered)</li>
+                            </ul>
+                            
+                            <h3>7. Refund Policy</h3>
+                            <p>Service fees are non-refundable except in the following circumstances:</p>
+                            <ul>
+                                <li>If we fail to provide any sourcing information within the agreed timeframe</li>
+                                <li>If we are unable to commence the search due to our own operational issues</li>
+                            </ul>
+                            <p>No refunds will be provided if we provide sourcing information but you are unsatisfied with the options found.</p>
+                            
+                            <h3>8. Privacy Policy</h3>
+                            <p>We collect and store your personal information (name, email, phone number) solely for the purpose of providing our service. We do not share your information with third parties except as necessary to fulfill our service (e.g., contacting retailers on your behalf).</p>
+                            
+                            <h3>9. Communication</h3>
+                            <p>Primary communication channels are WhatsApp (077 413 4131) and email (hr4u@fastservice.com). We aim to respond to all queries within 4 business hours during our operating hours.</p>
+                            
+                            <h3>10. Governing Law</h3>
+                            <p>These Terms and Conditions are governed by the laws of South Africa. Any disputes shall be resolved in the appropriate courts of South Africa.</p>
+                        </div>
+                        
+                        <div class="terms-checkbox">
+                            <input type="checkbox" id="agreeTerms" name="agreeTerms" required>
+                            <label for="agreeTerms">
+                                I have read, understood, and agree to the Terms and Conditions above. I understand that service fees are non-refundable once the search has commenced.
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-footer">
+                        <div>
+                            <p>Estimated Total:</p>
+                            <div class="total-price" id="totalPrice">R0.00</div>
+                        </div>
+                        <button type="submit" class="submit-btn">Proceed to Payment</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section id="reviews" class="reviews-section">
+            <div class="section-title">
+                <h2>Customer Reviews</h2>
+                <p>What our clients say about our service</p>
+            </div>
+            
+            <div class="reviews-container">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">TL</div>
+                            <div class="reviewer-details">
+                                <h4>Thando L.</h4>
+                                <p>Cape Town</p>
+                            </div>
+                        </div>
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="review-content">
+                        "I was looking for a specific Levi's jacket that was sold out everywhere in SA. Find n Refind found it in the UK and calculated all the import costs. Saved me hours of searching! The WhatsApp communication was super convenient."
+                    </div>
+                    <div class="review-date">March 15, 2024</div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">NK</div>
+                            <div class="reviewer-details">
+                                <h4>Nomsa K.</h4>
+                                <p>Johannesburg</p>
+                            </div>
+                        </div>
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                    <div class="review-content">
+                        "As a bride, I needed matching bridesmaid dresses from a US brand. Find n Refind sourced them, handled the sizing conversions, and even negotiated a bulk discount! The bank transfer payment was easy and secure."
+                    </div>
+                    <div class="review-date">February 28, 2024</div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">RP</div>
+                            <div class="reviewer-details">
+                                <h4>Riya P.</h4>
+                                <p>Durban</p>
+                            </div>
+                        </div>
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="review-content">
+                        "The subscription service is worth every cent. I run a small boutique and they help me find unique pieces overseas that no one else in Durban has. Quick responses via WhatsApp and email."
+                    </div>
+                    <div class="review-date">April 2, 2024</div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">SM</div>
+                            <div class="reviewer-details">
+                                <h4>Sipho M.</h4>
+                                <p>Pretoria</p>
+                            </div>
+                        </div>
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="review-content">
+                        "Found limited edition sneakers I thought were impossible to get in SA. The team located them in Europe and arranged everything. The Capitec payment was straightforward and they confirmed receipt quickly."
+                    </div>
+                    <div class="review-date">January 20, 2024</div>
+                </div>
+            </div>
+            
+            <button class="add-review-btn" id="addReviewBtn">Add Your Review</button>
+        </section>
+    </main>
+
+    <!-- Review Modal -->
+    <div class="review-modal" id="reviewModal">
+        <div class="review-modal-content">
+            <h3>Add Your Review</h3>
+            <form id="reviewForm">
+                <div class="form-group">
+                    <label for="reviewerName">Your Name *</label>
+                    <input type="text" id="reviewerName" name="reviewerName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reviewerLocation">Your Location</label>
+                    <input type="text" id="reviewerLocation" name="reviewerLocation" placeholder="e.g., Cape Town, Johannesburg">
+                </div>
+                
+                <div class="form-group">
+                    <label>Your Rating</label>
+                    <div class="star-rating" id="starRating">
+                        <span class="star" data-value="1"><i class="far fa-star"></i></span>
+                        <span class="star" data-value="2"><i class="far fa-star"></i></span>
+                        <span class="star" data-value="3"><i class="far fa-star"></i></span>
+                        <span class="star" data-value="4"><i class="far fa-star"></i></span>
+                        <span class="star" data-value="5"><i class="far fa-star"></i></span>
+                    </div>
+                    <input type="hidden" id="ratingValue" name="rating" value="0">
+                </div>
+                
+                <div class="form-group">
+                    <label for="reviewText">Your Review *</label>
+                    <textarea id="reviewText" name="reviewText" rows="4" required></textarea>
+                </div>
+                
+                <div class="form-footer">
+                    <button type="button" class="submit-btn" id="cancelReviewBtn" style="background-color: #666;">Cancel</button>
+                    <button type="submit" class="submit-btn">Submit Review</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment Gateway Simulation -->
+    <div class="payment-modal" id="paymentModal">
+        <div class="payment-content">
+            <div class="payment-header">
+                <h3>Complete Your Payment</h3>
+                <button class="close-btn" id="closePaymentBtn">&times;</button>
+            </div>
+            <div class="payment-body">
+                <div class="payment-options">
+                    <div class="payment-option" data-method="card">
+                        <i class="fas fa-credit-card"></i>
+                        <div>
+                            <h4>Credit/Debit Card</h4>
+                            <p>Pay with Visa, MasterCard, or American Express</p>
+                        </div>
+                    </div>
+                    <div class="payment-option" data-method="eft">
+                        <i class="fas fa-university"></i>
+                        <div>
+                            <h4>Bank EFT</h4>
+                            <p>Electronic Funds Transfer (South African banks)</p>
+                        </div>
+                    </div>
+                    <div class="payment-option selected" data-method="payfast">
+                        <i class="fas fa-bolt"></i>
+                        <div>
+                            <h4>PayFast</h4>
+                            <p>Secure payment gateway with multiple options</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="payment-details">
+                    <h4>Order Summary</h4>
+                    <div class="payment-summary">
+                        <span>Service Fee:</span>
+                        <span id="paymentServiceFee">R0.00</span>
+                    </div>
+                    <div class="payment-summary">
+                        <span>VAT (15%):</span>
+                        <span id="paymentVAT">R0.00</span>
+                    </div>
+                    <div class="payment-total">
+                        <span>Total:</span>
+                        <span id="paymentTotal">R0.00</span>
+                    </div>
+                    
+                    <!-- Payment Gateway Integration Placeholder -->
+                    <div id="paymentGatewayPlaceholder">
+                        <p><strong>PAYMENT GATEWAY INTEGRATION AREA</strong></p>
+                        <p>This is where you'll integrate PayFast, Yoco, or another South African payment gateway.</p>
+                        <p>Form submission and actual payment processing will be handled by your backend.</p>
+                    </div>
+                    
+                    <button class="simulate-btn" id="simulatePaymentBtn">Simulate Successful Payment</button>
+                    <button class="simulate-btn" style="background-color: #e74c3c; margin-top: 10px;" id="simulateFailBtn">Simulate Failed Payment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Find n Refind</h3>
+                    <p>Your personal clothing detective service based in South Africa. We help you find any clothing item locally or internationally.</p>
+                    <div class="social-icons">
+                        <a href="https://wa.me/2774134131?text=Hi%20Find%20n%20Refind!%20I%20need%20help%20finding%20a%20clothing%20item." target="_blank">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="tel:0774134131">
+                            <i class="fas fa-phone"></i>
+                        </a>
+                        <a href="mailto:hr4u@fastservice.com">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#request">Submit a Request</a></li>
+                        <li><a href="#reviews">Reviews</a></li>
+                        <li><a href="#terms" onclick="scrollToTerms()">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Details</h3>
+                    <ul class="contact-info">
+                        <li><i class="fab fa-whatsapp" style="color: var(--whatsapp);"></i> <span>077 413 4131</span></li>
+                        <li><i class="fas fa-phone" style="color: var(--phone);"></i> <span>077 413 4131</span></li>
+                        <li><i class="fas fa-envelope" style="color: var(--email);"></i> <span>hr4u@fastservice.com</span></li>
+                        <li><i class="fas fa-map-marker-alt"></i> <span>Cape Town, South Africa</span></li>
+                    </ul>
+                    
+                    <div class="business-hours-footer">
+                        <h4><i class="far fa-clock"></i> Business Hours</h4>
+                        <ul>
+                            <li><span>Monday - Friday:</span> <span>8:00 - 18:00</span></li>
+                            <li><span>Saturday:</span> <span>9:00 - 14:00</span></li>
+                            <li><span>Sunday:</span> <span>Closed</span></li>
+                            <li><span>Public Holidays:</span> <span>Closed</span></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Banking Details</h3>
+                    <ul>
+                        <li><strong>Bank:</strong> Capitec</li>
+                        <li><strong>Account:</strong> Ayabonga Mzukwa</li>
+                        <li><strong>Number:</strong> 1582721775</li>
+                        <li><strong>Type:</strong> Current Account</li>
+                    </ul>
+                    <div class="bank-transfer-note" style="background-color: rgba(255,255,255,0.1); border-left-color: var(--accent); margin-top: 1rem;">
+                        <strong>Note:</strong> Include your name as payment reference
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <a href="#terms" onclick="scrollToTerms()">Terms & Conditions</a>
+                <a href="#privacy" onclick="showPrivacyNotice()">Privacy Notice</a>
+                <a href="#refunds" onclick="showRefundPolicy()">Refund Policy</a>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2024 Find n Refind Sourcing. All rights reserved. | Designed for South African market | VAT Registration Number: [Your VAT Number Here]</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <div class="floating-whatsapp">
+        <a href="https://wa.me/2774134131?text=Hi%20Find%20n%20Refind!%20I%20need%20help%20finding%20a%20clothing%20item." class="whatsapp-float" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+            <div class="whatsapp-tooltip">Chat with us on WhatsApp</div>
+        </a>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mainNav.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Plan selection
+        const planButtons = document.querySelectorAll('.plan-button');
+        const planSelect = document.getElementById('plan');
+        
+        planButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const plan = button.getAttribute('data-plan');
+                let planValue, planText;
+                
+                switch(plan) {
+                    case 'basic':
+                        planValue = 'basic';
+                        planText = 'Basic Search (R200)';
+                        break;
+                    case 'premium':
+                        planValue = 'premium';
+                        planText = 'Premium Search (R500)';
+                        break;
+                    case 'subscription':
+                        planValue = 'subscription';
+                        planText = 'Monthly Subscription (R450)';
+                        break;
+                }
+                
+                planSelect.value = planValue;
+                updateTotalPrice();
+                
+                // Scroll to form
+                document.getElementById('request').scrollIntoView({ behavior: 'smooth' });
+                
+                // Highlight the selected plan
+                planButtons.forEach(btn => btn.style.backgroundColor = '');
+                button.style.backgroundColor = '#1a252f';
+                
+                setTimeout(() => {
+                    button.style.backgroundColor = '';
+                }, 1000);
+            });
+        });
+
+        // File upload
+        const fileUploadArea = document.getElementById('fileUploadArea');
+        const fileInput = document.getElementById('imageUpload');
+        const fileName = document.getElementById('fileName');
+        
+        fileUploadArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+        
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files.length > 0) {
+                const file = fileInput.files[0];
+                fileName.textContent = `Selected: ${file.name}`;
+                fileName.style.color = 'var(--success)';
+                fileName.style.marginTop = '10px';
+            }
+        });
+
+        // Calculate total price
+        const planSelectElement = document.getElementById('plan');
+        const totalPriceElement = document.getElementById('totalPrice');
+        
+        function updateTotalPrice() {
+            const selectedOption = planSelectElement.options[planSelectElement.selectedIndex];
+            const price = selectedOption.getAttribute('data-price') || 0;
+            const vat = price * 0.15;
+            const total = parseFloat(price) + vat;
+            
+            totalPriceElement.textContent = `R${total.toFixed(2)}`;
+            
+            // Update payment modal
+            document.getElementById('paymentServiceFee').textContent = `R${parseFloat(price).toFixed(2)}`;
+            document.getElementById('paymentVAT').textContent = `R${vat.toFixed(2)}`;
+            document.getElementById('paymentTotal').textContent = `R${total.toFixed(2)}`;
+        }
+        
+        planSelectElement.addEventListener('change', updateTotalPrice);
+
+        // Terms checkbox validation
+        const agreeTerms = document.getElementById('agreeTerms');
+        const requestForm = document.getElementById('requestForm');
+        
+        requestForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Validate terms agreement
+            if (!agreeTerms.checked) {
+                alert('You must agree to the Terms and Conditions to proceed.');
+                document.getElementById('termsContainer').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+            
+            // Validate other required fields
+            const requiredFields = requestForm.querySelectorAll('[required]:not(#agreeTerms)');
+            let valid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    valid = false;
+                    field.style.borderColor = 'var(--secondary)';
+                } else {
+                    field.style.borderColor = '#ddd';
+                }
+            });
+            
+            if (!valid) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            // Show payment modal
+            paymentModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            
+            // Set default selected payment method
+            paymentOptions.forEach(option => {
+                option.classList.remove('selected');
+                if (option.getAttribute('data-method') === selectedPaymentMethod) {
+                    option.classList.add('selected');
+                }
+            });
+        });
+
+        // Payment modal
+        const paymentModal = document.getElementById('paymentModal');
+        const closePaymentBtn = document.getElementById('closePaymentBtn');
+        const simulatePaymentBtn = document.getElementById('simulatePaymentBtn');
+        const simulateFailBtn = document.getElementById('simulateFailBtn');
+        const paymentOptions = document.querySelectorAll('.payment-option');
+        let selectedPaymentMethod = 'payfast';
+
+        // Payment option selection
+        paymentOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                paymentOptions.forEach(opt => opt.classList.remove('selected'));
+                option.classList.add('selected');
+                selectedPaymentMethod = option.getAttribute('data-method');
+            });
+        });
+
+        // Close payment modal
+        closePaymentBtn.addEventListener('click', () => {
+            paymentModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+        // Simulate payment
+        simulatePaymentBtn.addEventListener('click', () => {
+            // Get form data
+            const formData = new FormData(requestForm);
+            const data = Object.fromEntries(formData);
+            
+            // Show success message
+            alert(`Payment successful! Thank you, ${data.name}. Your request has been submitted and we'll begin searching for your ${data.brand} ${data.type}. We'll email you at ${data.email} with updates. Please also WhatsApp us your proof of payment if you used bank transfer.`);
+            
+            // Reset form
+            requestForm.reset();
+            agreeTerms.checked = false;
+            fileName.textContent = '';
+            updateTotalPrice();
+            
+            // Close modal
+            paymentModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+            
+            // In a real implementation, you would submit to your backend here
+            console.log('Form data to send to backend:', data);
+            console.log('Payment method:', selectedPaymentMethod);
+            console.log('Bank details for reference: Capitec 1582721775 Ayabonga Mzukwa');
+            console.log('Terms accepted: Yes');
+        });
+
+        // Simulate failed payment
+        simulateFailBtn.addEventListener('click', () => {
+            alert('Payment failed. Please try again or use a different payment method. You can also make a direct bank transfer to Capitec account 1582721775 (Ayabonga Mzukwa) and WhatsApp us your proof of payment.');
+        });
+
+        // Review functionality
+        const addReviewBtn = document.getElementById('addReviewBtn');
+        const reviewModal = document.getElementById('reviewModal');
+        const cancelReviewBtn = document.getElementById('cancelReviewBtn');
+        const reviewForm = document.getElementById('reviewForm');
+        const starRating = document.getElementById('starRating');
+        const stars = starRating.querySelectorAll('.star');
+        const ratingValue = document.getElementById('ratingValue');
+
+        // Star rating
+        stars.forEach(star => {
+            star.addEventListener('click', () => {
+                const value = parseInt(star.getAttribute('data-value'));
+                ratingValue.value = value;
+                
+                stars.forEach((s, index) => {
+                    if (index < value) {
+                        s.innerHTML = '<i class="fas fa-star"></i>';
+                        s.classList.add('active');
+                    } else {
+                        s.innerHTML = '<i class="far fa-star"></i>';
+                        s.classList.remove('active');
+                    }
+                });
+            });
+        });
+
+        // Show review modal
+        addReviewBtn.addEventListener('click', () => {
+            reviewModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        });
+
+        // Hide review modal
+        cancelReviewBtn.addEventListener('click', () => {
+            reviewModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+            reviewForm.reset();
+            stars.forEach(star => {
+                star.innerHTML = '<i class="far fa-star"></i>';
+                star.classList.remove('active');
+            });
+            ratingValue.value = 0;
+        });
+
+        // Submit review
+        reviewForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const reviewerName = document.getElementById('reviewerName').value;
+            const reviewerLocation = document.getElementById('reviewerLocation').value || 'South Africa';
+            const reviewText = document.getElementById('reviewText').value;
+            const rating = ratingValue.value;
+            
+            if (rating === '0') {
+                alert('Please select a star rating.');
+                return;
+            }
+            
+            // In a real implementation, this would be sent to your backend
+            alert('Thank you for your review! It has been submitted successfully.');
+            
+            // Close modal
+            reviewModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+            reviewForm.reset();
+            stars.forEach(star => {
+                star.innerHTML = '<i class="far fa-star"></i>';
+                star.classList.remove('active');
+            });
+            ratingValue.value = 0;
+            
+            console.log('Review submitted:', {
+                name: reviewerName,
+                location: reviewerLocation,
+                rating: rating,
+                review: reviewText
+            });
+        });
+
+        // Helper functions for footer links
+        function scrollToTerms() {
+            document.getElementById('termsContainer').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function showPrivacyNotice() {
+            alert('Privacy Notice: We collect your personal information only to provide our sourcing service. We do not share your data with third parties except as necessary to fulfill your request. Your information is stored securely and deleted after 12 months of account inactivity.');
+        }
+        
+        function showRefundPolicy() {
+            alert('Refund Policy: Service fees are non-refundable once the search has commenced. Refunds are only provided if we fail to deliver any sourcing information within the agreed timeframe. Please refer to our full Terms and Conditions for details.');
+        }
+
+        // Close modals when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === paymentModal) {
+                paymentModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+            if (e.target === reviewModal) {
+                reviewModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+                reviewForm.reset();
+                stars.forEach(star => {
+                    star.innerHTML = '<i class="far fa-star"></i>';
+                    star.classList.remove('active');
+                });
+                ratingValue.value = 0;
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (mainNav.classList.contains('active')) {
+                        mainNav.classList.remove('active');
+                        mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                    }
+                }
+            });
+        });
+
+        // Initialize total price
+        updateTotalPrice();
+
+        // Auto-fill phone number with 077 prefix
+        const phoneInput = document.getElementById('phone');
+        phoneInput.addEventListener('focus', () => {
+            if (!phoneInput.value) {
+                phoneInput.value = '077';
+            }
+        });
+
+        // Business hours check
+        function isWithinBusinessHours() {
+            const now = new Date();
+            const day = now.getDay(); // 0 = Sunday, 1 = Monday, ..., 6 = Saturday
+            const hour = now.getHours();
+            const minutes = now.getMinutes();
+            const currentTime = hour + (minutes / 100);
+            
+            // Monday to Friday: 8:00 - 18:00
+            if (day >= 1 && day <= 5) {
+                return currentTime >= 8.00 && currentTime <= 18.00;
+            }
+            // Saturday: 9:00 - 14:00
+            else if (day === 6) {
+                return currentTime >= 9.00 && currentTime <= 14.00;
+            }
+            // Sunday: Closed
+            return false;
+        }
+
+        // Update business hours banner based on current time
+        function updateBusinessHoursStatus() {
+            const banner = document.querySelector('.business-hours-banner');
+            if (banner) {
+                if (isWithinBusinessHours()) {
+                    banner.innerHTML = '<i class="far fa-clock"></i> We are currently OPEN | Business Hours: Mon-Fri 8:00-18:00 | Sat 9:00-14:00 | Sun & Public Holidays: Closed';
+                    banner.style.backgroundColor = 'var(--success)';
+                } else {
+                    banner.innerHTML = '<i class="far fa-clock"></i> We are currently CLOSED | Business Hours: Mon-Fri 8:00-18:00 | Sat 9:00-14:00 | Sun & Public Holidays: Closed';
+                    banner.style.backgroundColor = 'var(--secondary)';
+                }
+            }
+        }
+
+        // Initialize business hours status
+        updateBusinessHoursStatus();
+        // Update every minute
+        setInterval(updateBusinessHoursStatus, 60000);
+    </script>
+</body>
+</html>
